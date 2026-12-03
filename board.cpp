@@ -1,5 +1,6 @@
 #include "board.hpp"
 #include <stdexcept>
+#include <iostream>
 
 // コンストラクタ
 Board::Board(int height,int width) : height (height),width(width),cells(height*width,0){
@@ -32,4 +33,15 @@ int Board::get_cell(int x,int y) const{
 // マスの情報を変更
 void Board::set_cell(int x,int y,int value){
     cells[get_index(x,y)] = value;
+}
+
+// 盤面を表示する関数
+void print_board(const Board& board) {
+
+    for(int y = 0; y < board.get_height(); y++) {
+        for(int x = 0; x < board.get_width(); x++) {
+            cout << board.get_cell(x, y) << "\t";
+        }
+        cout << endl;
+    }
 }

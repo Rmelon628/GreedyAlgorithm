@@ -21,4 +21,7 @@ public:
 
     // マスの情報の変更の変更
     void set_cell(int x,int y,int value);
+
+    // 盤面を表示する関数
+    void print_board(const Board& board) const;
 };
