@@ -16,5 +16,5 @@ public:
     static Board execute(const Board& board, const Operation& op);
 
     // すべての操作候補を生成する
-    static vector<Operation> generate_all(const Board& board);
+    static std::vector<Operation> generate_all(const Board& board);
 };
