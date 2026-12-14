@@ -16,7 +16,7 @@ int main(){
     system("chcp 65001 > nul");
     try{
         // ① JSONファイルを開く
-        ifstream input_file("input.json");
+        ifstream input_file("input3.json");
 
         if(!input_file.is_open()){
             cerr << "入力ファイルを開けませんでした。" << endl;
@@ -33,7 +33,16 @@ int main(){
 
         // ③ JSONから盤面を生成
         Board initial_board = JsonIo::load_board(json_text);
+        
+        cout<<"正方形内の数字のまとまりを評価の値は何にしますか？デフォルトは3です．"<<endl;
 
+        int num;
+        cin >> num;
+
+        cout<<"同じ数字同士の距離を評価の値は何にしますか？ デフォルトは8です．"<<endl;
+
+        int number;
+        cin>> number;
         cout << "初期盤面：" << endl;
         initial_board.print_board(initial_board);
 
