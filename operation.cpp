@@ -1,6 +1,5 @@
 #include "operation.hpp"
-#include "algorithm"
-#include "board.cpp"
+#include <algorithm>
 
 // 操作を実行する
 Board OperationManager::execute(const Board& board, const Operation& op) {

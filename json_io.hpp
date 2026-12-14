@@ -1,6 +1,7 @@
 #pragma once
 
-#include "operation.cpp"
+#include "operation.hpp"
+#include "board.hpp"
 
 #include <string>
 #include <vector>

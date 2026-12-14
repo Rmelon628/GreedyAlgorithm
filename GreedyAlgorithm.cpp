@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <stdexcept>
 
 std::vector<Solveresult> Algorithm::generate_initial_candidates(const Board& initial_board){
     std::array<std::vector<Solveresult>,3>candidates;
@@ -79,8 +80,10 @@ Solveresult Algorithm::solve_greedy(const Solveresult& initial_candidate){
 }
 
 Solveresult Algorithm::solve(const Board& initial_board){
-    std::vector<Solveresult> candidates =generate_initial_candidates(initial_board);
-    
+    std::vector<Solveresult> candidates = generate_initial_candidates(initial_board);
+    if(candidates.empty()){
+       throw std::runtime_error("初期候補がありません");
+    }
     Solveresult best_result = candidates[0];
 
     for(const Solveresult& candidates : candidates){

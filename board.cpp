@@ -36,7 +36,7 @@ void Board::set_cell(int x,int y,int value){
 }
 
 // 盤面を表示する関数
-void print_board(const Board& board) {
+void Board::print_board(const Board& board) const{
 
     for(int y = 0; y < board.get_height(); y++) {
         for(int x = 0; x < board.get_width(); x++) {

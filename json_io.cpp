@@ -1,6 +1,6 @@
 #include "json_io.hpp"
 
-#include <include/include/nlohmann/json.hpp>
+#include "json.hpp"
 #include <stdexcept>
 
 using json=nlohmann::json;
@@ -16,7 +16,7 @@ Board JsonIo::load_board(const std::string& json_text){
 
     Board board(size, size);
 
-    const json& entities = data.at("problem").at("filed").at("entities");
+    const json& entities = data.at("problem").at("field").at("entities");
 
     for(int y=0;y<size;y++){
         for(int x = 0;x<size;x++){

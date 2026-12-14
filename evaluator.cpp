@@ -8,9 +8,9 @@
 
 double Evalutor::evaluate(const Board& board){
     double distance_score = evaluate_distance(board);
-    double square_score = evaluate_square(board);
+    // double square_score = evaluate_square(board);
 
-    return distance_score + square_score;
+    return distance_score;
 };
 
 // 同じ数字同士の距離を評価
@@ -50,6 +50,6 @@ double Evalutor::evaluate_distance(const Board& board){
     return -distance_sum;
 };
 
-double evaluate_square(const Board& board){
-    //構想を後で考える．
-};
+// double evaluate_square(const Board& board){
+//     //構想を後で考える．
+// };

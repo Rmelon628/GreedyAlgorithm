@@ -1,44 +1,82 @@
 #include <iostream>
-#include "operation.cpp"
+#include <fstream>
+#include <string>
 
+#include "board.hpp"
+#include "operation.hpp"
+#include "evaluator.hpp"
+#include "GreedyAlgorithm.hpp"
+#include "json_io.hpp"
 
+#include <cstdlib>
 
 using namespace std;
 
-int main() {
+int main(){
+    system("chcp 65001 > nul");
+    try{
+        // ① JSONファイルを開く
+        ifstream input_file("input.json");
 
-    // 10×10の盤面を作成
-    Board board(10, 10);
-
-    // 盤面に数字を設定
-    int value = 1;
-
-    for(int y = 0; y < 10; y++) {
-        for(int x = 0; x < 10; x++) {
-            board.set_cell(x, y, value++);
+        if(!input_file.is_open()){
+            cerr << "入力ファイルを開けませんでした。" << endl;
+            return 1;
         }
+
+        // ② JSONファイルの内容を文字列として取得
+        string json_text(
+            (istreambuf_iterator<char>(input_file)),
+            istreambuf_iterator<char>()
+        );
+
+        input_file.close();
+
+        // ③ JSONから盤面を生成
+        Board initial_board = JsonIo::load_board(json_text);
+
+        cout << "初期盤面：" << endl;
+        initial_board.print_board(initial_board);
+
+        // ④ 貪欲法を実行
+        Algorithm algorithm;
+
+        cout << "探索を開始します..." << endl;
+
+        Solveresult result = algorithm.solve(initial_board);
+
+        // ⑤ 結果を表示
+        cout << "探索が終了しました。" << endl;
+
+        cout << "最終評価値：" << result.score << endl;
+
+        cout << "操作回数：" << result.operations.size() << endl;
+
+        cout << "最終盤面：" << endl;
+        result.final_board.print_board(result.final_board);
+
+        // ⑥ 操作履歴をJSON形式で保存
+        string output_json = JsonIo::save_operations(result.operations);
+
+        ofstream output_file("output.json");
+
+        if(!output_file.is_open()){
+            cerr << "出力ファイルを開けませんでした。" << endl;
+            return 1;
+        }
+
+        output_file << output_json;
+
+        output_file.close();
+
+        cout << "操作履歴をoutput.jsonに保存しました。" << endl;
+
+        return 0;
     }
+    catch(const std::exception& e){
 
-    // 回転前の盤面を表示
-    cout << "回転前の盤面:" << endl;
-    print_board(board);
+        cerr << "エラーが発生しました：" << endl;
+        cerr << e.what() << endl;
 
-    // 操作を指定
-    Operation op = {0, 0, 3, 1};
-
-    cout << endl;
-    cout << "操作内容:" << endl;
-    cout << "左上の座標: (" << op.x << ", " << op.y << ")" << endl;
-    cout << "範囲: " << op.n << "×" << op.n << endl;
-    cout << "回転角度: " << op.rotation * 90 << "度" << endl;
-
-    // 操作を実行
-    Board next_board = OperationManager::execute(board, op);
-
-    // 回転後の盤面を表示
-    cout << endl;
-    cout << "回転後の盤面:" << endl;
-    print_board(next_board);
-
-    return 0;
+        return 1;
+    }
 }
