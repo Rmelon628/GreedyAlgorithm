@@ -34,13 +34,15 @@ const std::vector<Operation>& operations
     json data;
     data["ops"] = json::array();
     for (const Operation & op: operations){
-        json operation;
+        for(int r=0;r<op.rotation;r++){
+            json operation;
 
-        operation["x"] =  op.x;
-        operation["y"] = op.y;
-        operation["n"] = op.n;
+            operation["x"] =  op.x;
+            operation["y"] = op.y;
+            operation["n"] = op.n;
 
-        data["ops"].push_back(operation);
+            data["ops"].push_back(operation);
+        }
     }
     return data.dump(4);
 };

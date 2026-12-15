@@ -1,6 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <chrono>
+#include <thread>
 
 #include "board.hpp"
 #include "operation.hpp"
@@ -33,28 +35,31 @@ int main(){
 
         // ③ JSONから盤面を生成
         Board initial_board = JsonIo::load_board(json_text);
-        
-        cout<<"正方形内の数字のまとまりを評価の値は何にしますか？デフォルトは3です．"<<endl;
 
-        int num;
-        cin >> num;
-
-        cout<<"同じ数字同士の距離を評価の値は何にしますか？ デフォルトは8です．"<<endl;
-
-        int number;
-        cin>> number;
         cout << "初期盤面：" << endl;
         initial_board.print_board(initial_board);
 
         // ④ 貪欲法を実行
         Algorithm algorithm;
+        auto start = chrono::system_clock::now();
 
         cout << "探索を開始します..." << endl;
 
         Solveresult result = algorithm.solve(initial_board);
 
+        auto end = chrono::system_clock::now();
+
+        chrono::duration<double> elapase2 = end-start;
+
+        double  end_time =elapase2.count();
+
+        int minutes = static_cast<int>(end_time) /60;
+
+        double second = end_time - (minutes * 60);
         // ⑤ 結果を表示
         cout << "探索が終了しました。" << endl;
+
+        cout<<"探索時間:"<< minutes<<"分"<<second<<"秒"<< endl;
 
         cout << "最終評価値：" << result.score << endl;
 

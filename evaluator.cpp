@@ -4,12 +4,12 @@
 #include <vector>
 #include <utility>
 
-#include <cstdlib>
+#include <cstdlib> 
 
-double Evalutor::evaluate(const Board& board,const int num,const int number){
+double Evalutor::evaluate(const Board& board,const int square_weight,const int adjacency_weight){
     double distance_score = evaluate_distance(board);
-    double square_score = evaluate_square(board,num);
-    double adjcency_score = evaluate_adjaceny(board,number);
+    double square_score = evaluate_square(board,square_weight);
+    double adjcency_score = evaluate_adjaceny(board,adjacency_weight);
     return distance_score + square_score + adjcency_score;
 };
 
@@ -50,7 +50,7 @@ double Evalutor::evaluate_distance(const Board& board){
     return -distance_sum;
 };
 
-double Evalutor::evaluate_square(const Board& board,const int num){
+double Evalutor::evaluate_square(const Board& board,const int square_weight){
     double square_score = 0;
 
     for(int x=0;x<board.get_height()-1;x++){
@@ -65,7 +65,7 @@ double Evalutor::evaluate_square(const Board& board,const int num){
             bool vectical =(A==C && B==D && A!=B);
 
             if (horizontal || vectical){
-                square_score += num;
+                square_score += square_weight;
             }
         }
     }
@@ -73,7 +73,7 @@ double Evalutor::evaluate_square(const Board& board,const int num){
     return square_score;
 };
 
-double Evalutor::evaluate_adjaceny(const Board& board,const int num){
+double Evalutor::evaluate_adjaceny(const Board& board,const int adjacency_weight){
     std::unordered_map<int,std::vector<std::pair<int,int>>> positions;
 
     for(int x=0; x<board.get_height(); x++){
@@ -100,7 +100,7 @@ double Evalutor::evaluate_adjaceny(const Board& board,const int num){
             int distance = std::abs(x1-x2) + std::abs(y1-y2);
 
             if (distance == 1){
-                adjacency_score += num; //numの値は調整する
+                adjacency_score += adjacency_weight; //numの値は調整する
             }
         }
     }
