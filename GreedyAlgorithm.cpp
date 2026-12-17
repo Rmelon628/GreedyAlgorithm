@@ -12,7 +12,7 @@ std::vector<Solveresult> Algorithm::generate_initial_candidates(const Board& ini
     for(const Operation& operation : all_operations){
         Board next_board = OperationManager::execute(initial_board,operation);
 
-        double score = evalutor.evaluate(next_board);
+        double score = evalutor.evaluate(next_board,operation);
 
         int index = operation.rotation - 1;
 
@@ -56,7 +56,7 @@ Solveresult Algorithm::solve_greedy(const Solveresult& initial_candidate){
         for(const Operation& operation : all_generations){
             Board next_board = OperationManager::execute(current.final_board,operation);
 
-            double score = evalutor.evaluate(next_board);
+            double score = evalutor.evaluate(next_board,operation);
 
             if(score > best_score){
                 best_score = score;
